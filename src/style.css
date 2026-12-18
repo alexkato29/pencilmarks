@@ -1,0 +1,309 @@
+:root {
+    --page: #e4eaef;
+    --board: #ffffff;
+    --ink: #16202a;
+    --pen: #1f4fd8;
+    --marker: #ffd84d;
+    --shade: #b9c6d2;
+    --line: #8d9aa6;
+    --clash: #d7263d;
+}
+
+body {
+    margin: 0;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, min(46rem, calc(100vh - 3rem))) 15rem;
+    justify-content: center;
+    align-items: start;
+    gap: 2rem;
+    padding: 1.5rem;
+}
+
+#board {
+    width: 100%;
+    touch-action: none;
+    cursor: pointer;
+}
+
+#board text {
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+}
+
+.cell {
+    fill: var(--board);
+}
+
+.hit {
+    fill: var(--marker);
+}
+
+.shut {
+    fill: var(--shade);
+    fill-opacity: 0.6;
+}
+
+.peer {
+    fill: var(--shade);
+    fill-opacity: 0.3;
+}
+
+.bad {
+    fill: var(--clash);
+    fill-opacity: 0.2;
+}
+
+.value {
+    font-size: 62px;
+    fill: var(--pen);
+}
+
+.value.given {
+    fill: var(--ink);
+    font-weight: 700;
+}
+
+.value.landing {
+    animation: land 350ms ease-out backwards;
+}
+
+.glow {
+    fill: var(--marker);
+    opacity: 0;
+    animation: glow 700ms ease-out;
+}
+
+@keyframes land {
+    from {
+        opacity: 0;
+        transform: scale(2);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(0.9);
+    }
+}
+
+@keyframes glow {
+    from {
+        opacity: 1;
+    }
+}
+
+.value.clash {
+    fill: var(--clash);
+}
+
+.note {
+    font-size: 22px;
+}
+
+.note.on {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.note.pair {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.pair-outline {
+    fill: none;
+    stroke-width: 6;
+}
+
+.done {
+    fill: #bfe8cf;
+}
+
+.note.crossed {
+    fill: var(--line);
+}
+
+.strike {
+    stroke: var(--ink);
+    stroke-width: 2;
+}
+
+.thin,
+.thick,
+.sel {
+    fill: none;
+}
+
+.thin {
+    stroke: var(--line);
+    stroke-width: 1.5;
+}
+
+.thick {
+    stroke: var(--ink);
+    stroke-width: 5;
+    stroke-linecap: square;
+}
+
+.sel {
+    stroke: var(--pen);
+    stroke-width: 8;
+}
+
+aside {
+    display: grid;
+    gap: 1.25rem;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    padding: 0.55rem 0.6rem;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--pen);
+    outline-offset: 2px;
+}
+
+.modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+}
+
+.modes button {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.modes button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--board);
+}
+
+kbd {
+    font: inherit;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+}
+
+.pad button {
+    aspect-ratio: 1;
+    padding: 0;
+    font-size: 1.75rem;
+    background: var(--board);
+}
+
+.pad button[aria-pressed="true"] {
+    background: var(--marker);
+}
+
+.pad button.done {
+    opacity: 0.3;
+}
+
+.pens {
+    display: flex;
+    justify-content: space-between;
+}
+
+.pens button {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+}
+
+.pens button[aria-pressed="true"] {
+    box-shadow:
+        0 0 0 3px var(--page),
+        0 0 0 5.5px var(--ink);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+}
+
+[data-mode="cross"] {
+    grid-column: span 2;
+}
+
+#status {
+    margin: 0;
+}
+
+#status.solved {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #14693f;
+}
+
+dialog {
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    color: var(--ink);
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: transparent;
+}
+
+dialog h2 {
+    margin: 0;
+    font-size: 2.5rem;
+    line-height: 1.1;
+}
+
+dialog p {
+    margin: 0.75rem 0 1.5rem;
+}
+
+@media (max-width: 720px) {
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0.75rem;
+    }
+}

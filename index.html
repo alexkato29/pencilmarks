@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pencilmarks</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <svg id="board" viewBox="-6 -6 912 912" role="img" aria-label="Sudoku grid"></svg>
+      <aside>
+        <h1>Pencilmarks</h1>
+        <fieldset class="modes" aria-label="What a number key writes">
+          <button type="button" data-mode="digit">Digit <kbd>Z</kbd></button>
+          <button type="button" data-mode="note">Note <kbd>X</kbd></button>
+          <button type="button" data-mode="pair">Pair <kbd>C</kbd></button>
+          <button type="button" data-mode="color">Color <kbd>V</kbd></button>
+          <button type="button" data-mode="cross"><span id="cross-label">Can't be</span> <kbd>D</kbd></button>
+        </fieldset>
+        <div id="pad" class="pad"></div>
+        <fieldset id="pens" class="pens" aria-label="Note color"></fieldset>
+        <button type="button" id="autofill">Fill in candidates</button>
+        <div class="row">
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="redo">Redo</button>
+          <button type="button" id="erase">Erase</button>
+          <button type="button" id="restart">Start over</button>
+        </div>
+        <p id="status" aria-live="polite"></p>
+      </aside>
+    </main>
+    <dialog id="won" aria-labelledby="won-title">
+      <h2 id="won-title">You solved it!</h2>
+      <p>All 81 cells are right.</p>
+      <form method="dialog"><button type="submit">See the finished grid</button></form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

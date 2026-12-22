@@ -82,9 +82,46 @@ function puzzleFromAddress(): string {
     return /^\d{81}$/.test(digits) ? digits : PUZZLE
 }
 
+function isInRange(value: unknown, min: number, max: number): boolean {
+    return Number.isInteger(value) && Number(value) >= min && Number(value) <= max
+}
+
+/**
+ * Checks saved data before it is drawn into the page.
+ *
+ * Other pages on the same address can write to the saved board, so it is not trusted.
+ */
+function isSavedBoard(saved: unknown): saved is State {
+    const isColor = (color: unknown): boolean => isInRange(color, 0, COLORS.length - 1)
+    return (
+        Array.isArray(saved) &&
+        saved.length === 81 &&
+        saved.every(
+            (cell, i) =>
+                typeof cell?.given === "boolean" &&
+                isInRange(cell.value, 0, 9) &&
+                (!cell.given || String(cell.value) === puzzle[i]) &&
+                (cell.fill === null || isColor(cell.fill)) &&
+                Array.isArray(cell.crossed) &&
+                cell.crossed.every((d: unknown) => isInRange(d, 1, 9)) &&
+                Object.entries(cell.notes ?? [null]).every(
+                    ([d, note]) =>
+                        isInRange(Number(d), 1, 9) &&
+                        isColor(Object(note).color) &&
+                        typeof Object(note).pair === "boolean",
+                ),
+        )
+    )
+}
+
 /** Reads the board saved for this puzzle. The undo steps are not saved. */
 function loadProgress(): State | null {
-    return JSON.parse(localStorage.getItem(puzzle) ?? "null")
+    try {
+        const saved: unknown = JSON.parse(localStorage.getItem(puzzle) ?? "null")
+        return isSavedBoard(saved) ? saved : null
+    } catch {
+        return null
+    }
 }
 
 function act(...actions: Action[]): void {

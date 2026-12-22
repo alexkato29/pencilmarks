@@ -54,6 +54,18 @@ async function place(page: Page, spot: Spot): Promise<void> {
     await page.keyboard.press(answer(spot))
 }
 
+function hostileBoard(field: "value" | "fill"): object[] {
+    const markup = '<image href="x" onerror="document.title=1"/><img src=x>'
+    return [...PUZZLE].map((ch) => ({
+        given: ch !== "0",
+        value: Number(ch),
+        notes: {},
+        crossed: [],
+        fill: null,
+        ...(ch === "0" ? { [field]: markup } : {}),
+    }))
+}
+
 function answer([row, col]: Spot): string {
     return SOLUTION[row * 9 + col]
 }
@@ -123,6 +135,26 @@ test("refreshing the page keeps the board", async ({ page }) => {
     await expect(page.locator(".pair")).toHaveText(["7", "7"])
     await expectCrossed(page, [0, 2], ["4"])
 })
+
+for (const [name, saved] of [
+    ["text that is not a board", "<<<"],
+    ["a board of the wrong size", "[]"],
+    ["markup in place of a digit", JSON.stringify(hostileBoard("value"))],
+    ["markup in place of a color", JSON.stringify(hostileBoard("fill"))],
+] as const) {
+    test(`a saved board with ${name} is ignored`, async ({ page }) => {
+        await page.evaluate(
+            ([key, value]) => localStorage.setItem(key, value),
+            [PUZZLE, saved],
+        )
+
+        await page.reload()
+
+        await expect(page.locator(".given")).toHaveCount(30)
+        await expect(page.locator("#status")).toHaveText("51 cells left")
+        await expect(page.locator("#board img")).toHaveCount(0)
+    })
+}
 
 test("each puzzle keeps its own progress", async ({ page }) => {
     const value = cell(page, [4, 4]).locator(".value")
